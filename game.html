@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiverse | Khadija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="script.js" defer></script>
+  <script src="game-data.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="game-body">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Khadija's home">K<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="memories.html">Memories</a><a class="active" href="game.html" aria-current="page">Game</a></nav>
+  </header>
+  <main class="container game-main">
+    <section class="game-heading">
+      <p class="eyebrow">A BONUS INTERACTIVE EXPERIENCE</p>
+      <h1>Khadija's Movie &amp;<br><em>Math Multiverse</em></h1>
+      <p>Choose a dimension, test your knowledge, and collect points across the multiverse.</p>
+      <div class="score-panel">
+        <div><small>YOUR SCORE</small><strong id="score">0</strong></div>
+        <div><small>ACHIEVEMENT</small><strong id="badge">Rookie Explorer</strong></div>
+        <div><small>MISSIONS DONE</small><strong id="missions">0</strong></div>
+      </div>
+    </section>
+    <section class="match-section">
+      <div class="game-section-title"><span>01 / RANDOM CONNECTION</span><h2>Connect two universes.</h2></div>
+      <div class="match-card" id="match-card">
+        <p class="card-kicker">YOUR MULTIVERSE MATCH</p>
+        <h3 id="match-quote">“The universe is under no obligation to make sense to you.”</h3>
+        <div class="match-divider">✦</div>
+        <p class="match-fact" id="match-fact">The Fibonacci sequence appears in many mathematical models of growth.</p>
+        <p class="connection" id="match-connection">Both remind us that patterns can be surprising.</p>
+      </div>
+      <button class="glow-button" id="generate-match">✧ Generate Multiverse Match</button>
+    </section>
+    <section class="quiz-section">
+      <div class="game-section-title"><span>02 / CHOOSE YOUR DIMENSION</span><h2>Pick a challenge.</h2></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="cinema" role="tab">🎬 Cinema Trivia</button>
+        <button class="tab" data-tab="science" role="tab">🧠 Math &amp; Science</button>
+        <button class="tab" data-tab="skills" role="tab">⚡ Skill Unlocker</button>
+      </div>
+      <div class="quiz-panel" id="quiz-panel">
+        <p class="quiz-category" id="quiz-category">CINEMA TRIVIA</p>
+        <h3 id="question">Which film features the fictional planet Miller's Planet?</h3>
+        <div class="answers" id="answers"></div>
+        <p class="feedback" id="feedback" aria-live="polite">Choose an answer to earn points.</p>
+        <button class="next-button" id="next-question" disabled>Next question →</button>
+      </div>
+    </section>
+    <section class="skill-track">
+      <div class="game-section-title"><span>03 / PROGRESSION</span><h2>Skill unlocker.</h2></div>
+      <div class="levels">
+        <div class="level"><b>LEVEL 01</b><span>⌘</span><h3>Logic Gates Project</h3><p>Explore the logic behind digital circuits.</p></div>
+        <div class="level"><b>LEVEL 02</b><span>∑</span><h3>Math Foundations</h3><p>Build confidence through patterns and proof.</p></div>
+        <div class="level"><b>LEVEL 03</b><span>✧</span><h3>Web Coding with AI</h3><p>Turn ideas into interactive web experiences.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Made with curiosity by Khadija · 2026</p><a class="github-link" href="https://github.com/khadija-mammadova/khadija-portfolio-5" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+</body>
+</html>
