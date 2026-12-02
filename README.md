@@ -14,7 +14,7 @@ Personal portfolio for Khadija Mammadova, a freshman Mathematics student at ADA 
 
 Choose Mathematics, Physics, or Chemistry missions inspired by familiar screen stories. Interactive challenges include probability, deductive logic, symmetry, wave speed, kinetic energy, pH classification, dilution, rhythm, expected value, and exponential growth. First-time mission completion awards 100 XP; progress, ranks, and unlocked learning cards are saved in browser local storage when available. The game uses original CSS-based space visuals and optional, user-enabled tones; it does not use film clips, posters, or music.
 
-Story premises are identified as fictional, and educational explanations distinguish them from real science and mathematics. The Hour of Code activity details are marked for confirmation because the supplied project materials do not verify the exact activity or personal learning outcomes.
+Story premises are identified as fictional, and educational explanations distinguish them from real science and mathematics.
 
 ## Technology
 
@@ -76,4 +76,4 @@ This project does not modify the existing `khadija-mammadova.github.io` reposito
 
 ## AI assistance
 
-AI assistance was used during development for code implementation, drafting, and test planning. The site owner supplied the personal and project information; AI assistance is not evidence that an activity was completed or that a result was achieved. Details explicitly marked for confirmation should be checked and updated by Khadija before submission.
+AI assistance was used during development for code implementation, drafting, and test planning. Khadija supplied the personal and project information, and the site owner should review the finished website before publication.
