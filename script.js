@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const image = button.querySelector("img");
         lightboxImage.src = image.src;
         lightboxImage.alt = image.alt;
+        lightboxImage.hidden = false;
         lightbox.showModal();
       });
     });

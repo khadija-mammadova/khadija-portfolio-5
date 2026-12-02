@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multiverse | Khadija</title>
+  <meta name="description" content="Explore Khadija's interactive multiverse of mathematics, physics, chemistry, and curiosity.">
+  <title>Khadija's Multiverse | Beyond the Screen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -17,54 +18,150 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Khadija's home">K<span>.</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="memories.html">Memories</a><a class="active" href="game.html" aria-current="page">Game</a></nav>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="memories.html">Memories</a>
+      <a class="active" href="game.html" aria-current="page">Game</a>
+    </nav>
   </header>
+
   <main class="container game-main">
-    <section class="game-heading">
-      <p class="eyebrow">A BONUS INTERACTIVE EXPERIENCE</p>
-      <h1>Khadija's Movie &amp;<br><em>Math Multiverse</em></h1>
-      <p>Choose a dimension, test your knowledge, and collect points across the multiverse.</p>
-      <div class="score-panel">
-        <div><small>YOUR SCORE</small><strong id="score">0</strong></div>
-        <div><small>ACHIEVEMENT</small><strong id="badge">Rookie Explorer</strong></div>
-        <div><small>MISSIONS DONE</small><strong id="missions">0</strong></div>
+    <section class="multiverse-hero" aria-labelledby="multiverse-title">
+      <div class="space-scene" aria-hidden="true">
+        <div class="space-stars"></div>
+        <div class="space-glow"></div>
+        <div class="orbit orbit-one"><span class="planet planet-one"></span></div>
+        <div class="orbit orbit-two"><span class="planet planet-two"></span></div>
+        <div class="portal"><span class="portal-core"></span></div>
+        <span class="space-particle particle-one"></span>
+        <span class="space-particle particle-two"></span>
+        <span class="space-particle particle-three"></span>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">A PERSONAL INTERACTIVE EXPERIENCE</p>
+        <h1 id="multiverse-title">Khadija's Multiverse:<br><em>Beyond the Screen</em></h1>
+        <p class="hero-identity">Khadija Mammadova <span>·</span> Mathematics student at ADA University</p>
+        <p class="hero-description">Step from stories into the ideas behind them. Solve small, safe challenges in mathematics, physics, and chemistry, then collect pieces of my learning journey.</p>
+        <div class="hero-actions">
+          <a class="space-button primary" href="#dimensions">Start Exploring <span aria-hidden="true">→</span></a>
+          <button class="space-button secondary" type="button" data-open-dialog="how-to-dialog">How to Play</button>
+        </div>
+        <p class="fiction-note">Films and series are story prompts. The science and mathematics here are labelled as real models or fictional premises.</p>
       </div>
     </section>
-    <section class="match-section">
-      <div class="game-section-title"><span>01 / RANDOM CONNECTION</span><h2>Connect two universes.</h2></div>
-      <div class="match-card" id="match-card">
-        <p class="card-kicker">YOUR MULTIVERSE MATCH</p>
-        <h3 id="match-quote">“The universe is under no obligation to make sense to you.”</h3>
-        <div class="match-divider">✦</div>
-        <p class="match-fact" id="match-fact">The Fibonacci sequence appears in many mathematical models of growth.</p>
-        <p class="connection" id="match-connection">Both remind us that patterns can be surprising.</p>
+
+    <section class="progress-section glass-panel" aria-labelledby="progress-title">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">YOUR EXPLORATION LOG</p>
+          <h2 id="progress-title">Progress &amp; discoveries</h2>
+        </div>
+        <button class="quiet-button" id="reset-progress" type="button">Reset progress</button>
       </div>
-      <button class="glow-button" id="generate-match">✧ Generate Multiverse Match</button>
+      <div class="progress-stats">
+        <div class="progress-stat"><span>Experience</span><strong><span id="xp-total">0</span> <small>XP</small></strong></div>
+        <div class="progress-stat"><span>Missions</span><strong id="mission-total">0 / 11</strong></div>
+        <div class="progress-stat"><span>Current rank</span><strong id="rank-name">Curious Explorer</strong></div>
+      </div>
+      <div class="xp-track">
+        <div class="xp-track-label"><span>Multiverse progress</span><span id="xp-caption">0 / 1100 XP</span></div>
+        <div class="xp-bar" id="xp-bar" role="progressbar" aria-label="Experience progress" aria-valuemin="0" aria-valuemax="1100" aria-valuenow="0">
+          <span id="xp-fill"></span>
+        </div>
+      </div>
+      <div class="rank-badges" id="rank-badges" aria-label="Achievement badges"></div>
+      <p class="storage-status" id="storage-status" role="status" aria-live="polite"></p>
     </section>
-    <section class="quiz-section">
-      <div class="game-section-title"><span>02 / CHOOSE YOUR DIMENSION</span><h2>Pick a challenge.</h2></div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="cinema" role="tab">🎬 Cinema Trivia</button>
-        <button class="tab" data-tab="science" role="tab">🧠 Math &amp; Science</button>
-        <button class="tab" data-tab="skills" role="tab">⚡ Skill Unlocker</button>
+
+    <section class="dimensions-section" id="dimensions" aria-labelledby="dimensions-title">
+      <div class="section-heading game-heading">
+        <p class="section-kicker">THREE WORLDS · ELEVEN MISSIONS</p>
+        <h2 id="dimensions-title">Choose your dimension.</h2>
+        <p>Pick a world, then choose a mission. Each first-time completion is worth 100 XP; replay is always welcome, but does not award XP twice.</p>
       </div>
-      <div class="quiz-panel" id="quiz-panel">
-        <p class="quiz-category" id="quiz-category">CINEMA TRIVIA</p>
-        <h3 id="question">Which film features the fictional planet Miller's Planet?</h3>
-        <div class="answers" id="answers"></div>
-        <p class="feedback" id="feedback" aria-live="polite">Choose an answer to earn points.</p>
-        <button class="next-button" id="next-question" disabled>Next question →</button>
+      <div class="dimension-picker" id="dimension-picker" aria-label="Choose a dimension"></div>
+      <p class="dimension-introduction" id="dimension-introduction"></p>
+      <div class="mission-layout">
+        <nav class="mission-list" id="mission-list" aria-label="Missions in this dimension"></nav>
+        <div class="mission-workspace" id="mission-workspace"></div>
       </div>
     </section>
-    <section class="skill-track">
-      <div class="game-section-title"><span>03 / PROGRESSION</span><h2>Skill unlocker.</h2></div>
-      <div class="levels">
-        <div class="level"><b>LEVEL 01</b><span>⌘</span><h3>Logic Gates Project</h3><p>Explore the logic behind digital circuits.</p></div>
-        <div class="level"><b>LEVEL 02</b><span>∑</span><h3>Math Foundations</h3><p>Build confidence through patterns and proof.</p></div>
-        <div class="level"><b>LEVEL 03</b><span>✧</span><h3>Web Coding with AI</h3><p>Turn ideas into interactive web experiences.</p></div>
+
+    <section class="constellation-section glass-panel" aria-labelledby="constellation-title">
+      <div class="section-heading game-heading">
+        <p class="section-kicker">A GAMIFIED ABOUT &amp; RESUME</p>
+        <h2 id="constellation-title">My skill constellation</h2>
+        <p>Each completed mission brings a little more of my interests and current learning into view. These are learning areas, not proficiency ratings.</p>
+      </div>
+      <div class="skill-constellation" id="skill-constellation"></div>
+    </section>
+
+    <section class="match-section" aria-labelledby="match-title">
+      <div class="section-heading game-heading">
+        <p class="section-kicker">A STORY · AN IDEA · A CURIOSITY</p>
+        <h2 id="match-title">Multiverse match generator</h2>
+        <p>Make a new connection between a screen story and something Khadija enjoys learning about.</p>
+      </div>
+      <div class="match-stage">
+        <article class="match-card" id="match-card" aria-live="polite">
+          <p class="section-kicker">YOUR MULTIVERSE MATCH</p>
+          <div class="match-triad">
+            <div><span>STORY PROMPT</span><strong id="match-story">Interstellar</strong></div>
+            <span class="match-connector" aria-hidden="true">↔</span>
+            <div><span>SCIENCE / MATH IDEA</span><strong id="match-concept">Gravitational time dilation</strong></div>
+            <span class="match-connector" aria-hidden="true">↔</span>
+            <div><span>PERSONAL INTEREST</span><strong id="match-interest">Physics &amp; astronomy</strong></div>
+          </div>
+          <p class="match-explanation" id="match-explanation">A film's imagined time difference can lead into questions about how gravity and time are described in real physics.</p>
+        </article>
+        <button class="space-button secondary match-button" id="generate-match" type="button">Spin a new connection <span aria-hidden="true">✦</span></button>
+      </div>
+    </section>
+
+    <section class="final-achievement glass-panel" id="final-achievement" hidden aria-labelledby="final-title">
+      <div class="celebration-orbit" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+      <p class="section-kicker">ALL ELEVEN MISSIONS COMPLETE</p>
+      <h2 id="final-title">MULTIVERSE COMPLETED</h2>
+      <p class="final-message">Movies, mathematics, and science are connected by curiosity: a question can lead from one world to another.</p>
+      <div class="final-stats" id="final-stats"></div>
+      <div class="final-actions">
+        <a class="space-button primary" href="projects.html">Explore projects</a>
+        <a class="space-button secondary" href="about.html">Return to About</a>
+        <a class="space-button secondary" href="#dimensions">Replay missions</a>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p>Made with curiosity by Khadija · 2026</p><a class="github-link" href="https://github.com/khadija-mammadova/khadija-portfolio-5" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Made with curiosity by Khadija · 2026</p>
+      <a class="github-link" href="https://github.com/khadija-mammadova/khadija-portfolio-5" target="_blank" rel="noopener noreferrer" aria-label="New portfolio GitHub repository">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <dialog class="game-dialog" id="how-to-dialog" aria-labelledby="how-to-title">
+    <button class="dialog-close" type="button" aria-label="Close How to Play">×</button>
+    <p class="section-kicker">A QUICK GUIDE</p>
+    <h2 id="how-to-title">How to Play</h2>
+    <ol>
+      <li>Choose Mathematics, Physics, or Chemistry, then select a mission.</li>
+      <li>Read the story prompt and solve the interactive challenge. Open “Need a hint?” whenever you want.</li>
+      <li>A correct first answer adds 100 XP and reveals related profile cards. A wrong answer gives you another try.</li>
+      <li>Your progress is saved in this browser when local storage is available. Reset it whenever you want to start fresh.</li>
+    </ol>
+    <p>Movie and series scenarios are fictional prompts; the explanations distinguish them from real science and mathematics.</p>
+  </dialog>
+
+  <dialog class="game-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <p class="section-kicker">START A FRESH JOURNEY?</p>
+    <h2 id="reset-title">Reset all progress?</h2>
+    <p>This clears completed missions, XP, badges, and unlocked cards saved in this browser.</p>
+    <div class="dialog-actions">
+      <button class="space-button secondary" id="cancel-reset" type="button">Keep my progress</button>
+      <button class="space-button danger" id="confirm-reset" type="button">Reset progress</button>
+    </div>
+  </dialog>
 </body>
 </html>
